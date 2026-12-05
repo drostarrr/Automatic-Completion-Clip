@@ -13,6 +13,13 @@ project(CompletionRecorder VERSION 1.0.0)
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
+
+# These files talk to Windows directly (network sockets, launching ffmpeg) and must not
+# get Geode's precompiled header, which already includes Windows.h and clashes with winsock2.h
+set_source_files_properties(
+    src/obs/ObsClient.cpp src/Process.cpp src/Recorder.cpp
+    PROPERTIES SKIP_PRECOMPILE_HEADERS ON
+)
 target_include_directories(${PROJECT_NAME} PRIVATE src)
 
 if (NOT DEFINED ENV{GEODE_SDK})
