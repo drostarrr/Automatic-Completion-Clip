@@ -1,0 +1,99 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"mac": "2.2091"
+	},
+	"id": "me.completion-recorder",
+	"name": "Completion Recorder",
+	"version": "v1.0.0",
+	"developer": "Me",
+	"description": "Saves a video of your level completions through OBS - only when you beat the level, only when you turn it on.",
+	"tags": ["utility"],
+	"dependencies": {
+		"geode.node-ids": ">=v1.24.0"
+	},
+	"settings": {
+		"enabled": {
+			"type": "bool",
+			"name": "Record completions",
+			"description": "When ON, beating a level saves a video of the winning attempt. Also toggled by the keybind below or the <cr>REC</c> button in the pause menu.",
+			"default": false
+		},
+		"toggle-keybind": {
+			"type": "keybind",
+			"name": "Toggle recording",
+			"description": "Turns completion recording on/off.",
+			"default": "Alt+F8",
+			"category": "universal"
+		},
+		"always-record-demons": {
+			"type": "bool",
+			"name": "Always record demons",
+			"description": "Record demon completions even when recording is turned off.",
+			"default": false
+		},
+		"obs-title": {
+			"type": "title",
+			"name": "OBS connection"
+		},
+		"obs-host": {
+			"type": "string",
+			"name": "OBS address",
+			"description": "Leave as 127.0.0.1 if OBS runs on this computer.",
+			"default": "127.0.0.1"
+		},
+		"obs-port": {
+			"type": "int",
+			"name": "OBS WebSocket port",
+			"description": "Found in OBS under Tools > WebSocket Server Settings.",
+			"default": 4455,
+			"min": 1,
+			"max": 65535
+		},
+		"obs-password": {
+			"type": "string",
+			"name": "OBS WebSocket password",
+			"description": "Copy it from OBS: Tools > WebSocket Server Settings > Show Connect Info. Leave empty if authentication is turned off.",
+			"default": ""
+		},
+		"clip-title": {
+			"type": "title",
+			"name": "Clip"
+		},
+		"save-delay": {
+			"type": "float",
+			"name": "Keep recording after win (seconds)",
+			"description": "How long to keep recording after you beat the level. The end animation takes about 4 seconds, so 14 = about 10 seconds of your reaction on the completion screen.",
+			"default": 14.0,
+			"min": 0,
+			"max": 60
+		},
+		"trim": {
+			"type": "bool",
+			"name": "Trim to the winning attempt",
+			"description": "Cuts the clip so it starts right before the winning attempt instead of including earlier deaths. Needs ffmpeg.",
+			"default": true
+		},
+		"preroll": {
+			"type": "float",
+			"name": "Seconds before the attempt",
+			"description": "Extra footage kept before the winning attempt starts.",
+			"default": 1.0,
+			"min": 0,
+			"max": 10
+		},
+		"ffmpeg-path": {
+			"type": "string",
+			"name": "ffmpeg location",
+			"description": "Full path to ffmpeg.exe (e.g. C:\\ffmpeg\\bin\\ffmpeg.exe). Leave empty if ffmpeg is on your PATH.",
+			"default": ""
+		},
+		"keep-original": {
+			"type": "bool",
+			"name": "Keep untrimmed copy",
+			"description": "Also keep OBS's full, untrimmed replay file.",
+			"default": false
+		}
+	}
+}
